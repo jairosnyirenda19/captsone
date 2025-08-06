@@ -1,14 +1,11 @@
 # Capstone Properties - Laravel Application
 
-Follow these best practices to deploy your Laravel application securely and efficiently:
-
 ### 1. Environment Configuration
 - Use the provided ENV file (supplied separately) for all environment variables, including APP_KEY, DB credentials, etc.
 - Ensure `APP_ENV=production` and `APP_DEBUG=false` are set for production deployments.
 
 ### 2. Composer Dependencies
 - Run `composer install` to install dependencies and optimize autoloading.
-
 
 ### 3. File Permissions
 - Ensure `storage/` and `bootstrap/cache/` are writable by the web server.
@@ -29,3 +26,27 @@ Follow these best practices to deploy your Laravel application securely and effi
 
 ### 7. Additional Recommendations
 - Use a reverse proxy (nginx) for better performance and security.
+
+### 8. Document Storage Configuration
+
+All generated receipts and documents are stored in an S3 bucket by default. Ensure you have the following environment variables set:
+
+```
+AWS_ACCESS_KEY_ID=""
+AWS_SECRET_ACCESS_KEY=""
+AWS_DEFAULT_REGION=us-east-1
+AWS_BUCKET="capatone-enterprise-bucket"
+AWS_USE_PATH_STYLE_ENDPOINT=false
+```
+
+If you do not need S3 storage, you can adjust the environment variable:
+
+```
+FILAMENT_FILESYSTEM_DISK="s3"
+```
+
+to use `local` storage instead:
+
+```
+FILAMENT_FILESYSTEM_DISK="local"
+```
